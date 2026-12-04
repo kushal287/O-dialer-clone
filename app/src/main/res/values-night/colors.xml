@@ -12,6 +12,7 @@
     <color name="od_icon">#CCFFFFFF</color>
     <color name="od_divider">#1FFFFFFF</color>
     <color name="od_ripple">#1FFFFFFF</color>
+    <color name="od_whatsapp">#FF25D366</color>
     <color name="od_accent">#FF28C468</color>
     <color name="od_accent_soft">#3328C468</color>
     <color name="od_selected">#2228C468</color>

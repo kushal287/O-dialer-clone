@@ -310,6 +310,30 @@ public final class ContactsRepo {
         }
     }
 
+    /** The contact's custom ringtone URI, or null for the default ringtone. */
+    public static String ringtone(Context c, long contactId) {
+        android.database.Cursor cu = null;
+        try {
+            cu = c.getContentResolver().query(android.content.ContentUris.withAppendedId(Contacts.CONTENT_URI, contactId),
+                    new String[]{Contacts.CUSTOM_RINGTONE}, null, null, null);
+            if (cu != null && cu.moveToFirst()) return cu.getString(0);
+        } catch (Exception ignored) {
+        } finally {
+            if (cu != null) cu.close();
+        }
+        return null;
+    }
+
+    public static boolean setRingtone(Context c, long contactId, String uri) {
+        try {
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put(Contacts.CUSTOM_RINGTONE, uri);
+            return c.getContentResolver().update(android.content.ContentUris.withAppendedId(Contacts.CONTENT_URI, contactId), v, null, null) > 0;
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     /** Values used by the editor. */
     public static final class Edit {
         public String name;

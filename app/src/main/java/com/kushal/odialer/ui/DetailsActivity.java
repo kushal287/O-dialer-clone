@@ -22,6 +22,8 @@ import com.kushal.odialer.R;
 import com.kushal.odialer.data.Blocked;
 import com.kushal.odialer.data.CallLogRepo;
 import com.kushal.odialer.data.ContactsRepo;
+import com.kushal.odialer.data.Marks;
+import com.kushal.odialer.data.Messengers;
 import com.kushal.odialer.data.Recordings;
 import com.kushal.odialer.util.Avatar;
 import com.kushal.odialer.util.Bg;
@@ -45,6 +47,11 @@ public class DetailsActivity extends BaseActivity {
     private List<CallLogRepo.Entry> history = new ArrayList<>();
     private List<Recordings.Rec> recs = new ArrayList<>();
     private boolean blocked;
+    private List<Messengers.Action> apps = new ArrayList<>();
+    private String waPkg;
+    private String ringtoneUri;
+    private String ringtoneTitle;
+    private static final int REQ_RINGTONE = 301;
     private final MiniPlayer player = new MiniPlayer();
 
     public static void openContact(Context c, long id, String number) {
@@ -101,6 +108,11 @@ public class DetailsActivity extends BaseActivity {
                 String primary = d != null && d.firstNumber() != null ? d.firstNumber() : number;
                 final boolean bl = Blocked.isBlocked(DetailsActivity.this, primary);
                 final long fid = id;
+                final List<Messengers.Action> ap = d != null ? Messengers.forContact(DetailsActivity.this, id)
+                        : new ArrayList<Messengers.Action>();
+                final String wp = Messengers.whatsAppPackage(DetailsActivity.this);
+                final String rt = d != null ? ContactsRepo.ringtone(DetailsActivity.this, id) : null;
+                final String rtTitle = ringtoneTitle(rt);
                 Bg.main(new Runnable() {
                     @Override
                     public void run() {
@@ -111,6 +123,10 @@ public class DetailsActivity extends BaseActivity {
                         history = h;
                         recs = r;
                         blocked = bl;
+                        apps = ap;
+                        waPkg = wp;
+                        ringtoneUri = rt;
+                        ringtoneTitle = rtTitle;
                         bind();
                     }
                 });
@@ -160,6 +176,9 @@ public class DetailsActivity extends BaseActivity {
         String sub = null;
         if (detail != null && !TextUtils.isEmpty(detail.company)) {
             sub = detail.company + (TextUtils.isEmpty(detail.title) ? "" : " · " + detail.title);
+        } else if (detail == null && Marks.get(this, number) != null) {
+            sub = Marks.get(this, number);
+            if (!history.isEmpty() && !TextUtils.isEmpty(history.get(0).location)) sub += " · " + history.get(0).location;
         } else if (!history.isEmpty() && !TextUtils.isEmpty(history.get(0).location)) {
             sub = history.get(0).location;
         }
@@ -211,6 +230,15 @@ public class DetailsActivity extends BaseActivity {
                 public void onClick(View v) { Dial.call(DetailsActivity.this, pn, null, true); }
             }));
         }
+        if (pn != null && (Messengers.hasWhatsApp(apps) || waPkg != null)) {
+            View wa = Rows.action(this, R.drawable.ic_chat, R.string.whatsapp, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) { MessengerSheet.show(DetailsActivity.this, contactId, pn); }
+            });
+            ((ImageView) wa.findViewById(R.id.action_icon)).setImageTintList(
+                    android.content.res.ColorStateList.valueOf(getColor(R.color.od_whatsapp)));
+            actions.addView(wa);
+        }
         if (detail != null && !detail.emails.isEmpty()) {
             final String mail = detail.emails.get(0).address;
             actions.addView(Rows.action(this, R.drawable.ic_email, R.string.email, new View.OnClickListener() {
@@ -252,6 +280,8 @@ public class DetailsActivity extends BaseActivity {
         }
         numbers.setVisibility(nums.isEmpty() ? View.GONE : View.VISIBLE);
 
+        bindApps(pn);
+
         // emails
         LinearLayout emails = findViewById(R.id.emails_card);
         emails.removeAllViews();
@@ -276,6 +306,10 @@ public class DetailsActivity extends BaseActivity {
                 @Override
                 public void onClick(View v) { Dial.shareContact(DetailsActivity.this, detail.lookupKey); }
             }));
+            Rows.add(opts, Rows.row(this, R.drawable.ic_bell, getString(R.string.ringtone), ringtoneTitle, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) { pickRingtone(); }
+            }));
         } else if (number != null) {
             Rows.add(opts, Rows.row(this, R.drawable.ic_person_add, getString(R.string.create_contact), null, new View.OnClickListener() {
                 @Override
@@ -284,6 +318,15 @@ public class DetailsActivity extends BaseActivity {
             Rows.add(opts, Rows.row(this, R.drawable.ic_person, getString(R.string.add_to_contact), null, new View.OnClickListener() {
                 @Override
                 public void onClick(View v) { Dial.addToExisting(DetailsActivity.this, number); }
+            }));
+            Rows.add(opts, Rows.row(this, R.drawable.ic_info, getString(R.string.mark_number), Marks.get(this, number), new View.OnClickListener() {
+                @Override
+                public void onClick(View v) {
+                    Marks.choose(DetailsActivity.this, number, new Runnable() {
+                        @Override
+                        public void run() { bind(); }
+                    });
+                }
             }));
             Rows.add(opts, Rows.row(this, R.drawable.ic_copy, getString(R.string.copy_number), null, new View.OnClickListener() {
                 @Override
@@ -329,6 +372,85 @@ public class DetailsActivity extends BaseActivity {
             Rows.add(hist, row);
         }
         if (history.isEmpty()) Rows.add(hist, Rows.row(this, 0, getString(R.string.no_history), null, null));
+    }
+
+    private String ringtoneTitle(String uri) {
+        if (TextUtils.isEmpty(uri)) return getString(R.string.ringtone_default);
+        try {
+            android.media.Ringtone r = android.media.RingtoneManager.getRingtone(this, Uri.parse(uri));
+            if (r != null) return r.getTitle(this);
+        } catch (Exception ignored) { }
+        return getString(R.string.ringtone);
+    }
+
+    private void pickRingtone() {
+        Intent i = new Intent(android.media.RingtoneManager.ACTION_RINGTONE_PICKER);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TYPE, android.media.RingtoneManager.TYPE_RINGTONE);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_DEFAULT, true);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_SHOW_SILENT, false);
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_TITLE, getString(R.string.ringtone));
+        i.putExtra(android.media.RingtoneManager.EXTRA_RINGTONE_EXISTING_URI,
+                TextUtils.isEmpty(ringtoneUri) ? android.provider.Settings.System.DEFAULT_RINGTONE_URI : Uri.parse(ringtoneUri));
+        try {
+            startActivityForResult(i, REQ_RINGTONE);
+        } catch (Exception e) {
+            Ui.toast(this, R.string.perm_denied);
+        }
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        super.onActivityResult(req, res, data);
+        if (req != REQ_RINGTONE || res != RESULT_OK || data == null || contactId < 0) return;
+        Uri picked = data.getParcelableExtra(android.media.RingtoneManager.EXTRA_RINGTONE_PICKED_URI);
+        final String value = picked == null || android.media.RingtoneManager.isDefault(picked) ? null : picked.toString();
+        final long id = contactId;
+        Bg.run(new Runnable() {
+            @Override
+            public void run() {
+                ContactsRepo.setRingtone(DetailsActivity.this, id, value);
+                Bg.main(new Runnable() {
+                    @Override
+                    public void run() { if (!isFinishing()) load(); }
+                });
+            }
+        });
+    }
+
+    /** WhatsApp / Telegram / Signal … rows: Message, Voice call, Video call. */
+    private void bindApps(final String pn) {
+        LinearLayout card = findViewById(R.id.apps_card);
+        card.removeAllViews();
+        for (final Messengers.Action ac : apps) {
+            View row = Rows.row(this, Messengers.iconFor(ac.kind), ac.label, ac.appName, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) { Messengers.launch(DetailsActivity.this, ac); }
+            });
+            Rows.setIconTint(row, ac.isWhatsApp() ? getColor(R.color.od_whatsapp) : ac.color != 0 ? ac.color : getColor(R.color.od_accent));
+            Rows.add(card, row);
+        }
+        if (!Messengers.hasWhatsApp(apps) && waPkg != null && pn != null) {
+            final boolean saved = detail != null;
+            int green = getColor(R.color.od_whatsapp);
+            String num = Fmt.number(this, pn);
+            View msg = Rows.row(this, R.drawable.ic_message, getString(R.string.wa_message_on), num, new View.OnClickListener() {
+                @Override
+                public void onClick(View v) { Messengers.openWhatsAppChat(DetailsActivity.this, pn, waPkg); }
+            });
+            Rows.setIconTint(msg, green);
+            Rows.add(card, msg);
+            View.OnClickListener call = new View.OnClickListener() {
+                @Override
+                public void onClick(View v) { MessengerSheet.callFallback(DetailsActivity.this, pn, waPkg, saved); }
+            };
+            View voice = Rows.row(this, R.drawable.ic_call, getString(R.string.wa_voice_on), num, call);
+            Rows.setIconTint(voice, green);
+            Rows.add(card, voice);
+            View video = Rows.row(this, R.drawable.ic_videocam, getString(R.string.wa_video_on), num, call);
+            Rows.setIconTint(video, green);
+            Rows.add(card, video);
+        }
+        card.setVisibility(card.getChildCount() > 0 ? View.VISIBLE : View.GONE);
     }
 
     private void bindRecordings() {

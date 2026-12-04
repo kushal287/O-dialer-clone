@@ -16,6 +16,8 @@ import android.widget.TextView;
 
 import com.kushal.odialer.R;
 import com.kushal.odialer.data.ContactsRepo;
+import com.kushal.odialer.data.Messengers;
+import com.kushal.odialer.data.VCards;
 import com.kushal.odialer.util.Bg;
 import com.kushal.odialer.util.Dial;
 import com.kushal.odialer.util.Perms;
@@ -102,6 +104,8 @@ public class ContactsPage {
             public void onClick(View v) {
                 PopupMenu pm = new PopupMenu(a, v);
                 pm.getMenu().add(0, 1, 0, R.string.favorites);
+                pm.getMenu().add(0, 4, 0, R.string.import_contacts);
+                pm.getMenu().add(0, 5, 0, R.string.export_contacts);
                 pm.getMenu().add(0, 2, 0, R.string.title_blocked);
                 pm.getMenu().add(0, 3, 0, R.string.title_settings);
                 pm.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
@@ -110,6 +114,8 @@ public class ContactsPage {
                         if (item.getItemId() == 1) { search.setText(""); list.setSelection(0); }
                         else if (item.getItemId() == 2) a.startActivity(new Intent(a, NumberListActivity.class)
                                 .putExtra(NumberListActivity.EXTRA_MODE, NumberListActivity.MODE_BLOCKED));
+                        else if (item.getItemId() == 4) startImport();
+                        else if (item.getItemId() == 5) startExport();
                         else a.startActivity(new Intent(a, SettingsActivity.class));
                         return true;
                     }
@@ -178,6 +184,7 @@ public class ContactsPage {
         if (num != null) {
             m.add(0, 1, 0, R.string.call);
             m.add(0, 2, 0, R.string.send_message);
+            if (Messengers.whatsAppPackage(a) != null) m.add(0, 7, 0, R.string.whatsapp);
         }
         m.add(0, 3, 0, ct.starred ? R.string.remove_from_favorites : R.string.add_to_favorites);
         m.add(0, 4, 0, R.string.edit);
@@ -189,6 +196,7 @@ public class ContactsPage {
                 switch (item.getItemId()) {
                     case 1: Dial.call(a, num); break;
                     case 2: Dial.sms(a, num); break;
+                    case 7: MessengerSheet.show(a, ct.id, num); break;
                     case 3:
                         Bg.run(new Runnable() {
                             @Override
@@ -222,6 +230,45 @@ public class ContactsPage {
             }
         });
         pm.show();
+    }
+
+    static final int REQ_IMPORT = 401;
+    static final int REQ_EXPORT = 402;
+
+    private void startImport() {
+        Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*")
+                .putExtra(Intent.EXTRA_MIME_TYPES, new String[]{"text/x-vcard", "text/vcard", "text/directory", "text/plain"});
+        try { a.startActivityForResult(i, REQ_IMPORT); } catch (Exception e) { Ui.toast(a, R.string.import_failed); }
+    }
+
+    private void startExport() {
+        Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE).setType("text/x-vcard")
+                .putExtra(Intent.EXTRA_TITLE, "contacts.vcf");
+        try { a.startActivityForResult(i, REQ_EXPORT); } catch (Exception e) { Ui.toast(a, R.string.export_failed); }
+    }
+
+    /** Called by MainActivity for import/export document results. */
+    boolean onResult(final int req, int res, Intent data) {
+        if (req != REQ_IMPORT && req != REQ_EXPORT) return false;
+        if (res != android.app.Activity.RESULT_OK || data == null || data.getData() == null) return true;
+        final android.net.Uri uri = data.getData();
+        final android.content.Context app = a.getApplicationContext();
+        Ui.toast(a, R.string.working);
+        Bg.run(new Runnable() {
+            @Override
+            public void run() {
+                final int n = req == REQ_IMPORT ? VCards.importFile(app, uri) : VCards.exportAll(app, uri);
+                Bg.main(new Runnable() {
+                    @Override
+                    public void run() {
+                        if (n < 0) Ui.toast(app, req == REQ_IMPORT ? R.string.import_failed : R.string.export_failed);
+                        else Ui.toast(app, app.getString(req == REQ_IMPORT ? R.string.imported_n : R.string.exported_n, n));
+                        if (req == REQ_IMPORT) reload();
+                    }
+                });
+            }
+        });
+        return true;
     }
 
     void focusSearch() {

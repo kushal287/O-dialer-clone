@@ -267,6 +267,51 @@
         <item quantity="other">%d numbers</item>
     </plurals>
 
+    <!-- WhatsApp and other messengers -->
+    <string name="whatsapp">WhatsApp</string>
+    <string name="wa_message">Message</string>
+    <string name="wa_voice_call">Voice call</string>
+    <string name="wa_video_call">Video call</string>
+    <string name="wa_message_on">Message on WhatsApp</string>
+    <string name="wa_voice_on">Voice call on WhatsApp</string>
+    <string name="wa_video_on">Video call on WhatsApp</string>
+    <string name="wa_not_available">This action isn\'t available</string>
+    <string name="wa_not_installed">WhatsApp is not installed</string>
+    <string name="wa_call_save_q">To call this number from O Dialer with WhatsApp, save it to your contacts first. You can also open the chat and tap the call button in WhatsApp.</string>
+    <string name="wa_call_sync_q">WhatsApp hasn\'t shared call options for this contact yet. Open the chat and tap the call button in WhatsApp?</string>
+    <string name="wa_open_chat">Open chat</string>
+    <string name="wa_save_contact">Save contact</string>
+    <string name="wa_tap_call">Tap the call button at the top of the WhatsApp chat</string>
+    <string name="messengers">Apps</string>
+
+    <!-- Import / export, ringtones -->
+    <string name="import_contacts">Import contacts</string>
+    <string name="export_contacts">Export contacts</string>
+    <string name="imported_n">Imported %d contacts</string>
+    <string name="exported_n">Exported %d contacts</string>
+    <string name="import_failed">Couldn\'t read this file</string>
+    <string name="export_failed">Couldn\'t export contacts</string>
+    <string name="working">Please wait…</string>
+    <string name="ringtone">Ringtone</string>
+    <string name="ringtone_default">Default ringtone</string>
+    <string name="s_ringtone">Ringtone &amp; vibration</string>
+    <string name="s_ringtone_sum">Phone ringtone, vibrate for calls, dial pad sounds</string>
+
+    <!-- Number marks -->
+    <string name="mark_number">Mark number</string>
+    <string name="mark_custom">Custom…</string>
+    <string name="mark_remove">Remove mark</string>
+    <string-array name="mark_labels">
+        <item>Spam</item>
+        <item>Fraud</item>
+        <item>Harassment</item>
+        <item>Advertising</item>
+        <item>Telemarketing</item>
+        <item>Delivery</item>
+        <item>Taxi</item>
+        <item>Bank / Finance</item>
+    </string-array>
+
     <string-array name="default_quick_responses">
         <item>Can\'t talk now. What\'s up?</item>
         <item>I\'ll call you right back.</item>

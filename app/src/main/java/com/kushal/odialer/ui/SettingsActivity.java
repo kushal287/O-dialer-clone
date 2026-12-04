@@ -143,6 +143,16 @@ public class SettingsActivity extends BaseActivity {
                     @Override
                     public void onClick(View v) { startActivity(new Intent(SettingsActivity.this, QuickResponsesActivity.class)); }
                 }));
+        Rows.add(calls, Rows.chevronRow(this, getString(R.string.s_ringtone), getString(R.string.s_ringtone_sum), new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                try {
+                    startActivity(new Intent(android.provider.Settings.ACTION_SOUND_SETTINGS));
+                } catch (Exception e) {
+                    try { startActivity(new Intent(android.provider.Settings.ACTION_SETTINGS)); } catch (Exception ignored) { }
+                }
+            }
+        }));
         Rows.add(calls, Rows.chevronRow(this, getString(R.string.s_voicemail), null, new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -257,7 +267,7 @@ public class SettingsActivity extends BaseActivity {
         // About
         container.addView(Rows.section(this, getString(R.string.s_about)));
         LinearLayout about = Rows.card(this);
-        String version = "1.0.0";
+        String version = "1.1.0";
         try {
             PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
             version = pi.versionName;

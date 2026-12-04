@@ -14,6 +14,7 @@ import android.widget.TextView;
 import com.kushal.odialer.R;
 import com.kushal.odialer.data.CallLogRepo;
 import com.kushal.odialer.data.ContactsRepo;
+import com.kushal.odialer.data.Marks;
 import com.kushal.odialer.util.Avatar;
 import com.kushal.odialer.util.Fmt;
 import com.kushal.odialer.util.Sims;
@@ -160,12 +161,18 @@ public class RecentsAdapter extends BaseAdapter {
         } else if (!TextUtils.isEmpty(e.cachedName)) {
             s.append(ContactsRepo.phoneLabel(c, e.cachedType, e.cachedLabel));
         }
+        String mark = g.contact == null && TextUtils.isEmpty(e.cachedName) ? Marks.get(c, e.number) : null;
+        if (mark != null) {
+            if (s.length() > 0) s.append("  ");
+            s.append(mark);
+        }
         if (!TextUtils.isEmpty(e.location)) {
             if (s.length() > 0) s.append("  ");
             s.append(e.location);
         }
         if (s.length() == 0) s.append(c.getString(typeText(e.type)));
         sub.setText(s);
+        sub.setTextColor(c.getColor(mark != null ? R.color.od_orange : R.color.od_text2));
         time.setText(Fmt.when(c, e.date));
 
         Avatar.bind(avatar, n, g.photo(), TextUtils.isEmpty(n) ? e.number : n);

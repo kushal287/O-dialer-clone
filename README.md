@@ -5,7 +5,7 @@ contacts, in-call screen, call recording, call blocking and dual-SIM support.
 
 Package: `com.kushal.odialer` · minSdk 29 (Android 10) · targetSdk 35 (Android 15)
 
-**Ready-to-install APK:** [`release/ODialer-v1.0.0.apk`](release/ODialer-v1.0.0.apk)
+**Ready-to-install APK:** [`release/ODialer-v1.1.0.apk`](release/ODialer-v1.1.0.apk)
 
 ## Features
 
@@ -22,7 +22,22 @@ Package: `com.kushal.odialer` · minSdk 29 (Android 10) · targetSdk 35 (Android
 **Contacts tab**
 - Alphabetical list with fast-scroll index, favorites section, search
 - Contact details: call, message, video call, email, call history, recordings for the contact
-- Create, edit, delete, share (vCard), favorite, block
+- Create, edit, delete, share (vCard), favorite, block, per-contact ringtone
+- Import and export all contacts as a `.vcf` file
+
+**WhatsApp from inside O Dialer**
+- For contacts that are on WhatsApp: **WhatsApp message, WhatsApp voice call and WhatsApp video call**
+  right on the contact page, plus a WhatsApp button next to Call / Message / Video
+- Also from the contact long-press menu and the dialpad menu (for a typed number)
+- Works with WhatsApp and WhatsApp Business, and shows the same actions for other apps that
+  publish them to Android contacts (Telegram, Signal, Google Meet, Viber, …)
+- Numbers that aren't saved: "Message on WhatsApp" opens the chat directly; WhatsApp only allows
+  direct voice/video calls for saved contacts, so O Dialer offers to save the contact or opens the
+  chat where the call button is one tap away
+
+**Mark numbers**
+- Tag unknown numbers as Spam, Fraud, Delivery, Taxi … or a custom label
+- The tag shows in recents, on the number's details and on the incoming call screen
 
 **In-call screen**
 - Incoming call screen and heads-up notification with Answer / Decline
@@ -42,10 +57,11 @@ Package: `com.kushal.odialer` · minSdk 29 (Android 10) · targetSdk 35 (Android
 - Theme (system / light / dark), contact sort and name format, grouping of recents
 - Blocked numbers, block unknown and hidden numbers
 - Quick responses, speed dial, default SIM, voicemail and carrier call settings
+- Shortcut to ringtone & vibration settings
 
 ## Install
 
-1. Download `release/ODialer-v1.0.0.apk` to the phone and install it (allow "Install unknown apps").
+1. Download `release/ODialer-v1.1.0.apk` to the phone and install it (allow "Install unknown apps").
 2. Open **O Dialer** and tap **Set as default**. Android only gives the in-call screen,
    call blocking and the call log to the default phone app.
 3. Grant the requested permissions (phone, call log, contacts, microphone, notifications).
@@ -81,7 +97,7 @@ The APK in `release/` was built this way. It needs only Debian/Ubuntu packages:
 ```bash
 sudo apt install openjdk-17-jdk aapt apksigner zipalign dalvik-exchange
 scripts/build-apk.sh
-# -> release/ODialer-v1.0.0.apk
+# -> release/ODialer-v1.1.0.apk
 ```
 
 The code uses Java 8 syntax with framework APIs only (no AndroidX, no lambdas), so it also builds with the old `dx` dexer.

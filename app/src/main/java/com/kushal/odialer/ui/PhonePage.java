@@ -23,6 +23,7 @@ import android.widget.TextView;
 
 import com.kushal.odialer.R;
 import com.kushal.odialer.data.CallLogRepo;
+import com.kushal.odialer.data.Messengers;
 import com.kushal.odialer.data.ContactsRepo;
 import com.kushal.odialer.util.Bg;
 import com.kushal.odialer.util.Dial;
@@ -539,6 +540,7 @@ public class PhonePage implements View.OnClickListener, Dialpad.Listener {
             m.add(0, 10, 0, R.string.add_pause);
             m.add(0, 11, 0, R.string.add_wait);
             m.add(0, 12, 0, R.string.send_message);
+            if (Messengers.whatsAppPackage(a) != null) m.add(0, 13, 0, R.string.whatsapp);
         }
         if (adapter.getCount() > 0) {
             m.add(0, 1, 1, R.string.edit);
@@ -555,6 +557,7 @@ public class PhonePage implements View.OnClickListener, Dialpad.Listener {
                     case 10: digits.append(','); updateDigits(); break;
                     case 11: digits.append(';'); updateDigits(); break;
                     case 12: Dial.sms(a, digits.toString()); break;
+                    case 13: MessengerSheet.show(a, -1, digits.toString()); break;
                     case 1: startSelection(); break;
                     case 2: confirmClearAll(); break;
                     case 3: a.startActivity(new Intent(a, RecordingsActivity.class)); break;

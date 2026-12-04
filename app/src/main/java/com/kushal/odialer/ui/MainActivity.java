@@ -86,6 +86,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
+        if (contacts.onResult(req, res, data)) return;
         if (req == Perms.REQ_ROLE_DIALER) {
             phone.refreshBanner();
             requestCore();

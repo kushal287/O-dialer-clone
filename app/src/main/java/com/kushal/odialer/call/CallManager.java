@@ -54,6 +54,10 @@ public final class CallManager {
         }
 
         public String subtitle(Context c) {
+            if (TextUtils.isEmpty(name) && !TextUtils.isEmpty(number)) {
+                String mark = com.kushal.odialer.data.Marks.get(c, number);
+                if (mark != null) return mark;
+            }
             if (TextUtils.isEmpty(name) || TextUtils.isEmpty(number)) return label == null ? "" : label;
             return (label == null ? "" : label + "  ") + Fmt.number(c, number);
         }
