@@ -312,6 +312,14 @@
         <item>Bank / Finance</item>
     </string-array>
 
+    <string name="crash_title">O Dialer stopped last time</string>
+    <string name="close">Close</string>
+
+    <string name="restricted_title">Set O Dialer as default</string>
+    <string name="restricted_msg">O Dialer isn\'t your default phone app yet.\n\nIf Android showed \"App was denied access\", open App info, tap ⋮ (top right) → Allow restricted settings, confirm with your PIN, then tap \"Set as default\" again.</string>
+    <string name="restricted_open">Open App info</string>
+    <string name="later">Later</string>
+
     <string-array name="default_quick_responses">
         <item>Can\'t talk now. What\'s up?</item>
         <item>I\'ll call you right back.</item>

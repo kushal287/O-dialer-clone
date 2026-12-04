@@ -42,9 +42,17 @@ public final class Ui {
     /** Draws behind system bars and sets light/dark bar icons. */
     public static void edgeToEdge(Activity a, boolean lightBars) {
         Window w = a.getWindow();
+        // The decor view must exist before the insets controller can be used (it is created lazily;
+        // calling getInsetsController() first crashes on Android 15+).
+        View decor = w.getDecorView();
         if (Build.VERSION.SDK_INT >= 30) {
             w.setDecorFitsSystemWindows(false);
-            WindowInsetsController ic = w.getInsetsController();
+            WindowInsetsController ic = null;
+            try {
+                ic = w.getInsetsController();
+            } catch (RuntimeException e) {
+                ic = decor.getWindowInsetsController();
+            }
             if (ic != null) {
                 int mask = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
                 ic.setSystemBarsAppearance(lightBars ? mask : 0, mask);
@@ -52,7 +60,7 @@ public final class Ui {
         } else {
             int flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION;
             if (lightBars) flags |= View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR;
-            w.getDecorView().setSystemUiVisibility(flags);
+            decor.setSystemUiVisibility(flags);
         }
         w.setStatusBarColor(0);
         w.setNavigationBarColor(0);

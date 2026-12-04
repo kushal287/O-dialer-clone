@@ -5,7 +5,7 @@ contacts, in-call screen, call recording, call blocking and dual-SIM support.
 
 Package: `com.kushal.odialer` · minSdk 29 (Android 10) · targetSdk 35 (Android 15)
 
-**Ready-to-install APK:** [`release/ODialer-v1.1.0.apk`](release/ODialer-v1.1.0.apk)
+**Ready-to-install APK:** [`release/ODialer-v1.1.1.apk`](release/ODialer-v1.1.1.apk)
 
 ## Features
 
@@ -61,7 +61,7 @@ Package: `com.kushal.odialer` · minSdk 29 (Android 10) · targetSdk 35 (Android
 
 ## Install
 
-1. Download `release/ODialer-v1.1.0.apk` to the phone and install it (allow "Install unknown apps").
+1. Download `release/ODialer-v1.1.1.apk` to the phone and install it (allow "Install unknown apps").
 2. Open **O Dialer** and tap **Set as default**. Android only gives the in-call screen,
    call blocking and the call log to the default phone app.
 3. Grant the requested permissions (phone, call log, contacts, microphone, notifications).
@@ -97,7 +97,7 @@ The APK in `release/` was built this way. It needs only Debian/Ubuntu packages:
 ```bash
 sudo apt install openjdk-17-jdk aapt apksigner zipalign dalvik-exchange
 scripts/build-apk.sh
-# -> release/ODialer-v1.1.0.apk
+# -> release/ODialer-v1.1.1.apk
 ```
 
 The code uses Java 8 syntax with framework APIs only (no AndroidX, no lambdas), so it also builds with the old `dx` dexer.

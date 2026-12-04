@@ -267,7 +267,7 @@ public class SettingsActivity extends BaseActivity {
         // About
         container.addView(Rows.section(this, getString(R.string.s_about)));
         LinearLayout about = Rows.card(this);
-        String version = "1.1.0";
+        String version = "1.1.1";
         try {
             PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
             version = pi.versionName;

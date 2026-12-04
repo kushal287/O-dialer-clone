@@ -67,6 +67,7 @@ public class MainActivity extends BaseActivity {
         selectTab(b != null ? b.getInt(EXTRA_TAB, 0) : 0);
         handleIntent(getIntent());
         if (b == null) onboarding();
+        com.kushal.odialer.util.CrashReport.showIfAny(this);
     }
 
     private void onboarding() {
@@ -74,6 +75,31 @@ public class MainActivity extends BaseActivity {
             Prefs.put(this, Prefs.ONBOARDED, true);
             Perms.requestDefaultDialer(this);
         } else {
+            requestCore();
+        }
+    }
+
+    /** Android blocks sideloaded apps from phone permissions until "Allow restricted settings" is turned on. */
+    private void showRestrictedHelp() {
+        try {
+            new android.app.AlertDialog.Builder(this)
+                    .setTitle(R.string.restricted_title)
+                    .setMessage(R.string.restricted_msg)
+                    .setPositiveButton(R.string.restricted_open, new android.content.DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(android.content.DialogInterface d, int w) {
+                            try {
+                                startActivity(new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                        Uri.fromParts("package", getPackageName(), null)));
+                            } catch (Exception ignored) { }
+                        }
+                    })
+                    .setNegativeButton(R.string.later, new android.content.DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(android.content.DialogInterface d, int w) { requestCore(); }
+                    })
+                    .show();
+        } catch (RuntimeException e) {
             requestCore();
         }
     }
@@ -89,7 +115,8 @@ public class MainActivity extends BaseActivity {
         if (contacts.onResult(req, res, data)) return;
         if (req == Perms.REQ_ROLE_DIALER) {
             phone.refreshBanner();
-            requestCore();
+            if (!Perms.isDefaultDialer(this) && android.os.Build.VERSION.SDK_INT >= 33) showRestrictedHelp();
+            else requestCore();
         }
     }
 
