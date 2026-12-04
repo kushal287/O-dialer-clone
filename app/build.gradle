@@ -1,0 +1,43 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.kushal.odialer'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.kushal.odialer'
+        minSdk 29
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    signingConfigs {
+        release {
+            // Replace with your own keystore before publishing (see README).
+            storeFile rootProject.file(System.getenv('ODIALER_KEYSTORE') ?: 'keystore/odialer-release.jks')
+            storePassword System.getenv('ODIALER_KS_PASS') ?: 'odialer123'
+            keyAlias System.getenv('ODIALER_KEY_ALIAS') ?: 'odialer'
+            keyPassword System.getenv('ODIALER_KEY_PASS') ?: (System.getenv('ODIALER_KS_PASS') ?: 'odialer123')
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig signingConfigs.release
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+    }
+}

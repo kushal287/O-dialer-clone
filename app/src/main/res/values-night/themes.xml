@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ODialer" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/od_accent</item>
+        <item name="android:colorPrimaryDark">@color/od_window</item>
+        <item name="android:colorAccent">@color/od_accent</item>
+        <item name="android:colorControlActivated">@color/od_accent</item>
+        <item name="android:colorControlHighlight">@color/od_ripple</item>
+        <item name="android:windowBackground">@color/od_window</item>
+        <item name="android:textColorPrimary">@color/od_text</item>
+        <item name="android:textColorSecondary">@color/od_text2</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:alertDialogTheme">@style/Theme.ODialer.Dialog</item>
+        <item name="android:popupMenuStyle">@style/ODPopupMenu</item>
+        <item name="android:windowAnimationStyle">@style/ODWindowAnim</item>
+    </style>
+
+    <style name="Theme.ODialer.Dialog" parent="@android:style/Theme.Material.Dialog.Alert">
+        <item name="android:colorAccent">@color/od_accent</item>
+        <item name="android:colorPrimary">@color/od_accent</item>
+        <item name="android:windowBackground">@drawable/bg_dialog</item>
+        <item name="android:textColorPrimary">@color/od_text</item>
+    </style>
+
+    <style name="ODPopupMenu" parent="@android:style/Widget.Material.PopupMenu">
+        <item name="android:popupBackground">@drawable/bg_popup</item>
+        <item name="android:popupElevation">8dp</item>
+    </style>
+</resources>

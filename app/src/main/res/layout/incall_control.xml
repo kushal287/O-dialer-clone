@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <FrameLayout
+        android:id="@+id/ctl_circle"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:background="@drawable/incall_btn">
+
+        <ImageView
+            android:id="@+id/ctl_icon"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_gravity="center"
+            android:duplicateParentState="true"
+            android:tint="@color/incall_icon_tint" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/ctl_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:singleLine="true"
+        android:textColor="@color/incall_text2"
+        android:textSize="12sp" />
+</LinearLayout>

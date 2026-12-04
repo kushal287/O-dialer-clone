@@ -1,0 +1,284 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">O Dialer</string>
+
+    <!-- Tabs / titles -->
+    <string name="tab_phone">Phone</string>
+    <string name="tab_contacts">Contacts</string>
+    <string name="title_phone">Phone</string>
+    <string name="title_contacts">Contacts</string>
+    <string name="title_settings">Settings</string>
+    <string name="title_recordings">Call recordings</string>
+    <string name="title_blocked">Blocked numbers</string>
+    <string name="title_speed_dial">Speed dial</string>
+    <string name="title_quick_responses">Quick responses</string>
+    <string name="title_auto_record_numbers">Specified numbers</string>
+    <string name="title_new_contact">New contact</string>
+    <string name="title_edit_contact">Edit contact</string>
+
+    <string name="seg_all">All calls</string>
+    <string name="seg_missed">Missed</string>
+
+    <!-- Default dialer / permissions -->
+    <string name="default_banner">Set O Dialer as your default phone app to make calls, record calls and block numbers.</string>
+    <string name="set_default">Set as default</string>
+    <string name="perm_needed_recents">Allow access to call logs to see your recent calls.</string>
+    <string name="perm_needed_contacts">Allow access to contacts to see and manage your contacts.</string>
+    <string name="grant">Allow</string>
+    <string name="perm_denied">Permission denied</string>
+    <string name="not_default_dialer">This action needs O Dialer to be your default phone app.</string>
+
+    <!-- Recents -->
+    <string name="no_recents">No recent calls</string>
+    <string name="no_missed">No missed calls</string>
+    <string name="unknown">Unknown</string>
+    <string name="private_number">Private number</string>
+    <string name="payphone">Payphone</string>
+    <string name="voicemail">Voicemail</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="n_selected">%d selected</string>
+    <string name="select_all">Select all</string>
+    <string name="deselect_all">Deselect all</string>
+    <string name="delete">Delete</string>
+    <string name="delete_selected_q">Delete selected call records?</string>
+    <string name="clear_call_log">Clear call log</string>
+    <string name="clear_call_log_q">Delete all call records? This can\'t be undone.</string>
+    <string name="edit">Edit</string>
+
+    <!-- Call types -->
+    <string name="type_incoming">Incoming call</string>
+    <string name="type_outgoing">Outgoing call</string>
+    <string name="type_missed">Missed call</string>
+    <string name="type_rejected">Declined call</string>
+    <string name="type_blocked">Blocked call</string>
+    <string name="type_voicemail">Voicemail</string>
+    <string name="type_answered_elsewhere">Answered on another device</string>
+    <string name="not_connected">Not connected</string>
+
+    <!-- Dialpad -->
+    <string name="dialpad_hint">Enter number</string>
+    <string name="create_contact">Create new contact</string>
+    <string name="add_to_contact">Add to existing contact</string>
+    <string name="send_message">Send message</string>
+    <string name="add_pause">Add 2-sec pause</string>
+    <string name="add_wait">Add wait</string>
+    <string name="paste">Paste</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="call">Call</string>
+    <string name="video_call">Video call</string>
+    <string name="message">Message</string>
+    <string name="email">Email</string>
+    <string name="sim_n">SIM %d</string>
+    <string name="choose_sim">Call with</string>
+    <string name="remember_choice">Remember this choice</string>
+    <string name="speed_dial_not_set">Speed dial for key %1$s is not set. Set it now?</string>
+    <string name="set">Set</string>
+    <string name="voicemail_not_set">Voicemail number is not set up.</string>
+    <string name="imei">IMEI</string>
+    <string name="imei_unavailable">Device identifiers are restricted by Android for apps that are not part of the system.</string>
+    <string name="no_number">Enter a number first</string>
+
+    <!-- Contacts -->
+    <string name="search_contacts">Search %d contacts</string>
+    <string name="search">Search</string>
+    <string name="favorites">Favorites</string>
+    <string name="no_contacts">No contacts</string>
+    <string name="no_results">No results</string>
+    <string name="my_contacts">My contacts</string>
+    <string name="add_to_favorites">Add to favorites</string>
+    <string name="remove_from_favorites">Remove from favorites</string>
+    <string name="share_contact">Share contact</string>
+    <string name="delete_contact">Delete contact</string>
+    <string name="delete_contact_q">Delete this contact?</string>
+    <string name="block_number">Block number</string>
+    <string name="unblock_number">Unblock number</string>
+    <string name="blocked_toast">%s blocked</string>
+    <string name="unblocked_toast">%s unblocked</string>
+    <string name="call_history">Call history</string>
+    <string name="recordings">Recordings</string>
+    <string name="delete_history">Delete call history</string>
+    <string name="no_history">No call history</string>
+    <string name="edit_number_before_call">Edit number before call</string>
+    <string name="copy_number">Copy number</string>
+
+    <!-- Editor -->
+    <string name="name">Name</string>
+    <string name="company">Company</string>
+    <string name="phone">Phone</string>
+    <string name="add_phone">Add phone</string>
+    <string name="add_email">Add email</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="done">Done</string>
+    <string name="discard_changes_q">Discard changes?</string>
+    <string name="discard">Discard</string>
+    <string name="name_or_number_required">Enter a name or phone number</string>
+    <string name="label_mobile">Mobile</string>
+    <string name="label_home">Home</string>
+    <string name="label_work">Work</string>
+    <string name="label_main">Main</string>
+    <string name="label_other">Other</string>
+    <string name="note">Notes</string>
+
+    <!-- In call -->
+    <string name="incoming_call">Incoming call</string>
+    <string name="calling">Calling…</string>
+    <string name="connecting">Connecting…</string>
+    <string name="on_hold">On hold</string>
+    <string name="ending">Ending…</string>
+    <string name="call_ended">Call ended</string>
+    <string name="busy">Busy</string>
+    <string name="call_rejected">Call declined</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="hang_up">Hang up</string>
+    <string name="mute">Mute</string>
+    <string name="keypad">Keypad</string>
+    <string name="speaker">Speaker</string>
+    <string name="earpiece">Phone</string>
+    <string name="bluetooth">Bluetooth</string>
+    <string name="wired_headset">Headset</string>
+    <string name="audio">Audio</string>
+    <string name="hold">Hold</string>
+    <string name="resume">Resume</string>
+    <string name="add_call">Add call</string>
+    <string name="merge">Merge</string>
+    <string name="swap">Swap</string>
+    <string name="record">Record</string>
+    <string name="recording">Recording</string>
+    <string name="hide">Hide</string>
+    <string name="remind_me">Remind me</string>
+    <string name="reply">Message</string>
+    <string name="conference_call">Conference call</string>
+    <string name="manage_conference">Manage</string>
+    <string name="split">Private</string>
+    <string name="end_call">End</string>
+    <string name="hold_and_answer">Hold and answer</string>
+    <string name="end_and_answer">End and answer</string>
+    <string name="on_hold_with">On hold · %s</string>
+    <string name="custom_message">Write your own…</string>
+    <string name="reminder_set">You\'ll be reminded in 10 minutes</string>
+    <string name="call_back">Call back %s</string>
+    <string name="missed_call_from">You asked to be reminded to call %s</string>
+    <string name="ongoing_call">Ongoing call</string>
+    <string name="dialing">Dialing</string>
+    <string name="emergency_call">Emergency call</string>
+
+    <!-- Recording -->
+    <string name="recording_started">Recording started</string>
+    <string name="recording_saved">Recording saved</string>
+    <string name="recording_failed">Unable to record this call</string>
+    <string name="recording_notif">Recording call</string>
+    <string name="no_recordings">No call recordings</string>
+    <string name="delete_recording_q">Delete this recording?</string>
+    <string name="share">Share</string>
+    <string name="mic_permission_needed">Microphone permission is required to record calls</string>
+
+    <!-- Settings -->
+    <string name="s_call_recording">Call recording</string>
+    <string name="s_auto_record">Auto record calls</string>
+    <string name="s_auto_record_off">Off</string>
+    <string name="s_auto_record_all">All calls</string>
+    <string name="s_auto_record_unknown">Calls from unknown numbers</string>
+    <string name="s_auto_record_specified">Calls from specified numbers</string>
+    <string name="s_specified_numbers">Specified numbers</string>
+    <string name="s_record_source">Recording audio source</string>
+    <string name="s_source_auto">Automatic</string>
+    <string name="s_source_voice_call">Voice call (both sides, system apps)</string>
+    <string name="s_source_voice_comm">Voice communication</string>
+    <string name="s_source_mic">Microphone</string>
+    <string name="s_record_speaker">Turn on speaker when recording</string>
+    <string name="s_record_speaker_sum">Captures the other side more clearly when Android limits call audio</string>
+    <string name="s_view_recordings">View call recordings</string>
+
+    <string name="s_calls">Calls</string>
+    <string name="s_default_sim">Default SIM for calls</string>
+    <string name="s_ask_every_time">Ask every time</string>
+    <string name="s_speed_dial">Speed dial</string>
+    <string name="s_quick_responses">Quick responses</string>
+    <string name="s_quick_responses_sum">Text messages to reply when declining a call</string>
+    <string name="s_blocked">Blocked numbers</string>
+    <string name="s_block_unknown">Block calls from unknown numbers</string>
+    <string name="s_block_private">Block private and hidden numbers</string>
+    <string name="s_block_sum">Requires O Dialer to be the default phone app</string>
+    <string name="s_carrier_settings">Carrier call settings</string>
+    <string name="s_carrier_settings_sum">Call forwarding, call waiting, caller ID</string>
+    <string name="s_voicemail">Voicemail</string>
+
+    <string name="s_incall">During calls</string>
+    <string name="s_vibrate_connect">Vibrate when call is connected</string>
+    <string name="s_vibrate_end">Vibrate when call ends</string>
+    <string name="s_flip_silence">Flip to silence incoming calls</string>
+    <string name="s_proximity">Turn off screen near ear</string>
+    <string name="s_volume_silence">Press volume key to silence ringtone</string>
+
+    <string name="s_dialpad">Dialpad</string>
+    <string name="s_dialpad_tones">Dialpad touch tones</string>
+    <string name="s_dialpad_vibrate">Vibrate on touch</string>
+    <string name="s_t9">Smart dialing (T9 search)</string>
+
+    <string name="s_display">Display</string>
+    <string name="s_theme">Theme</string>
+    <string name="s_theme_system">Follow system</string>
+    <string name="s_theme_light">Light</string>
+    <string name="s_theme_dark">Dark</string>
+    <string name="s_group_recents">Group similar call records</string>
+    <string name="s_show_photos">Show contact photos</string>
+    <string name="s_sort_by">Sort contacts by</string>
+    <string name="s_sort_first">First name</string>
+    <string name="s_sort_last">Last name</string>
+    <string name="s_name_format">Name format</string>
+    <string name="s_first_last">First name first</string>
+    <string name="s_last_first">Last name first</string>
+
+    <string name="s_about">About</string>
+    <string name="s_version">Version</string>
+    <string name="s_default_app">Default phone app</string>
+    <string name="s_is_default">O Dialer is your default phone app</string>
+    <string name="s_not_default">Tap to set O Dialer as default</string>
+    <string name="s_call_screening">Caller ID &amp; spam app</string>
+    <string name="s_call_screening_sum">Allow O Dialer to screen incoming calls</string>
+
+    <string name="add_number">Add number</string>
+    <string name="enter_number">Phone number</string>
+    <string name="no_blocked">No blocked numbers</string>
+    <string name="no_numbers">No numbers added</string>
+    <string name="remove">Remove</string>
+    <string name="from_contacts">Choose from contacts</string>
+    <string name="add_response">Add response</string>
+    <string name="edit_response">Edit response</string>
+    <string name="reset_defaults">Reset to defaults</string>
+    <string name="not_set">Not set</string>
+    <string name="voicemail_key">Voicemail (1)</string>
+    <string name="key_n">Key %1$s</string>
+    <string name="clear">Clear</string>
+
+    <string name="enabled">On</string>
+    <string name="view_contact">View contact</string>
+    <string name="blocking_needs_default">Set O Dialer as the default phone app to manage blocked numbers.\n\nTap here to set it now.</string>
+    <string name="reset_defaults_q">Restore the default quick responses?</string>
+    <string name="no_responses">No quick responses</string>
+    <plurals name="n_numbers">
+        <item quantity="one">%d number</item>
+        <item quantity="other">%d numbers</item>
+    </plurals>
+
+    <string-array name="default_quick_responses">
+        <item>Can\'t talk now. What\'s up?</item>
+        <item>I\'ll call you right back.</item>
+        <item>I\'ll call you later.</item>
+        <item>Can\'t talk now. Call me later?</item>
+        <item>I\'m in a meeting.</item>
+        <item>I\'m driving.</item>
+    </string-array>
+
+    <!-- Notifications -->
+    <string name="ch_incoming">Incoming calls</string>
+    <string name="ch_ongoing">Ongoing calls</string>
+    <string name="ch_recording">Call recording</string>
+    <string name="ch_reminders">Call reminders</string>
+</resources>

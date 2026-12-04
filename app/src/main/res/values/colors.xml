@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="od_window">#FFFFFFFF</color>
+    <color name="od_surface">#FFF5F5F7</color>
+    <color name="od_card">#FFFFFFFF</color>
+    <color name="od_sheet">#FFFFFFFF</color>
+    <color name="od_nav">#FFFAFAFA</color>
+    <color name="od_search">#FFF0F0F2</color>
+    <color name="od_text">#E6000000</color>
+    <color name="od_text2">#8C000000</color>
+    <color name="od_text3">#4D000000</color>
+    <color name="od_icon">#CC000000</color>
+    <color name="od_divider">#14000000</color>
+    <color name="od_ripple">#14000000</color>
+    <color name="od_accent">#FF1FB75B</color>
+    <color name="od_accent_soft">#1F1FB75B</color>
+    <color name="od_accent_dark">#FF17994B</color>
+    <color name="od_red">#FFF23C3C</color>
+    <color name="od_red_soft">#1FF23C3C</color>
+    <color name="od_blue">#FF2E7CF6</color>
+    <color name="od_orange">#FFFF8A1F</color>
+    <color name="od_shadow">#26000000</color>
+    <color name="od_selected">#141FB75B</color>
+    <color name="od_white">#FFFFFFFF</color>
+    <color name="od_black">#FF000000</color>
+    <color name="od_transparent">#00000000</color>
+    <!-- In-call (always dark) -->
+    <color name="incall_top">#FF233446</color>
+    <color name="incall_bottom">#FF0B1016</color>
+    <color name="incall_text">#FFFFFFFF</color>
+    <color name="incall_text2">#B3FFFFFF</color>
+    <color name="incall_btn">#26FFFFFF</color>
+    <color name="incall_btn_on">#FFFFFFFF</color>
+    <color name="incall_icon_on">#FF1B1F24</color>
+    <color name="launcher_bg">#FF1FB75B</color>
+</resources>
